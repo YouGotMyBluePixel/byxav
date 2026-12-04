@@ -11,7 +11,8 @@ Run `npm run build` to generate the static site in `dist/`.
 
 Add a Markdown file under `src/pages/writing/`. Copy the layout, title, date,
 and description fields from the existing article. The filename determines
-the article URL, and the homepage lists articles by date.
+the article URL. The Writing page lists all articles by date. Set
+`featured: true` on one article to feature it on the homepage.
 
 ## Hosting
 

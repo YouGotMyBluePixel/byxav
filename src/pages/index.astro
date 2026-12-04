@@ -3,7 +3,7 @@ import Page from "../layouts/Page.astro";
 const notes = Object.values(import.meta.glob("./writing/*.md", { eager: true }))
   .sort((a, b) => b.frontmatter.date.localeCompare(a.frontmatter.date));
 const featured = notes.find(note => note.frontmatter.featured);
-const otherNotes = notes.filter(note => note !== featured);
+
 ---
 <Page title="Work and writing" description="Software projects and engineering notes by Xavere Ricketts, a developer based in Jamaica.">
   <section class="intro">
@@ -17,7 +17,7 @@ const otherNotes = notes.filter(note => note !== featured);
       <h3><a href={featured.url}>{featured.frontmatter.title}</a></h3>
       <p>{featured.frontmatter.description}</p>
     </article>}
-    {otherNotes.map(note => <p><a href={note.url}>{note.frontmatter.title}</a></p>)}
+    <p><a href="/writing/">All engineering notes</a></p>
   </section>
   <section id="work">
     <h2>Selected work</h2>

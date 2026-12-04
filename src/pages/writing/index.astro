@@ -1,0 +1,17 @@
+---
+import Page from "../../layouts/Page.astro";
+const notes = Object.values(import.meta.glob("./*.md", { eager: true }))
+  .sort((a, b) => b.frontmatter.date.localeCompare(a.frontmatter.date)
+    || Number(Boolean(b.frontmatter.featured)) - Number(Boolean(a.frontmatter.featured))
+    || a.frontmatter.title.localeCompare(b.frontmatter.title));
+---
+<Page title="Engineering notes" description="Xavere Ricketts writes about maintaining mobile SDKs, testing business software, and building for the people using it.">
+  <section class="intro">
+    <h1>Engineering <em>notes.</em></h1>
+    <p>Field notes from building mobile and web applications.</p>
+  </section>
+  {notes.map(note => <article>
+    <h3><a href={note.url}>{note.frontmatter.title}</a></h3>
+    <p>{note.frontmatter.description}</p>
+  </article>)}
+</Page>

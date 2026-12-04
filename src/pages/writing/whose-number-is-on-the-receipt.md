@@ -2,7 +2,6 @@
 layout: ../../layouts/Page.astro
 title: Whose number is on the receipt?
 date: "2026-12-04"
-featured: true
 description: A plan gift involves two phone numbers. A small change in MyDigicel taught me a better way to decide which one belongs on the confirmation screen.
 ---
 
