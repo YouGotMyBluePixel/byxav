@@ -1,0 +1,27 @@
+---
+import "../styles/site.css";
+const { title, description, frontmatter } = Astro.props;
+const pageTitle = frontmatter?.title ?? title;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={frontmatter?.description ?? description} />
+    <title>{pageTitle} · By Xav</title>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">By Xav</a>
+      <nav aria-label="Main navigation">
+        <a href="/#work">Work</a>
+        <a href="/#writing">Writing</a>
+        <a href="/#about">About</a>
+      </nav>
+    </header>
+    <main>
+      {frontmatter ? <article class="essay"><p class="label">Engineering notes</p><h1>{pageTitle}</h1><slot /><p><a href="/#writing">Back to writing</a></p></article> : <slot />}
+    </main>
+  </body>
+</html>
