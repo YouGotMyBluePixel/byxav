@@ -10,7 +10,7 @@ const notes = Object.values(import.meta.glob("./*.md", { eager: true }))
     <h1>Engineering <em>notes.</em></h1>
     <p>Field notes from building mobile and web applications.</p>
   </section>
-  {notes.map(note => <article>
+  {notes.map(note => <article class="note-row">
     <h3><a href={note.url}>{note.frontmatter.title}</a></h3>
     <p>{note.frontmatter.description}</p>
   </article>)}

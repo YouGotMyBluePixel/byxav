@@ -10,6 +10,28 @@ const featured = notes.find(note => note.frontmatter.featured);
     <p class="label">Xavere Ricketts · Software developer in Jamaica</p>
     <h1>Work <em>&amp;</em> writing.</h1>
     <p>Since 2022, I’ve worked on the web, mobile apps, and SDKs behind MyDigicel. I also build software for the people who manage commercial billing.</p>
+    <div class="intro-links"><a href="#work">Explore my work ↓</a><a href="/writing/">Read my writing →</a></div>
+  </section>
+  <section id="work">
+    <h2>Selected work</h2>
+    <article class="project">
+      <h3>Commercial Billing Portal</h3>
+      <div><p>I’m the sole developer on a Laravel portal supporting billing operations worth billions. I work across the whole workflow, from corporate account access and subscription changes to invoice and payment imports. When moving an existing workflow to the web, I check what staff can review, correct, and submit, including when an uploaded file has a mix of usable and invalid rows.</p>
+      {featured && <a href={featured.url}>Read about the rewrite →</a>}</div>
+    </article>
+    <article class="project">
+      <h3>MyDigicel App</h3>
+      <div><p>I develop the Flutter app that Digicel customers use across multiple markets. My work spans signing in, managing accounts, buying plans, and paying bills on iOS and Android. Alongside that customer-facing work, I’ve updated native dependencies, build pipelines, and tests to keep the app shipping through Flutter, Android, and Xcode upgrades.</p>
+    <p>MyDigicel has 10 million or more Android downloads. <a href="https://play.google.com/store/apps/details?id=com.digicel.selfcare.mobile">View MyDigicel on Google Play</a></p></div>
+    </article>
+    <article class="project">
+      <h3>MyDigicel Web</h3>
+      <div><p>I build self-service journeys from the customer’s first sign-in through to a payment receipt. Across markets, phone-number rules, available plans, and the way prices and taxes appear can differ. My work has included carrying those rules through checkout, supporting recurring payments, and instrumenting the steps customers take.</p></div>
+    </article>
+    <article class="project">
+      <h3>Digicel SDK integrations</h3>
+      <div><p>I work on both sides of an SDK integration: the app that calls it and the library that exposes the underlying platform. Across Digicel ID, Ada, Swrve, and mAdme, I’ve worked on identity, chat, in-app messaging, and notifications. That work has ranged from exposing native features to Flutter to replacing and retiring integrations as the app evolved.</p></div>
+    </article>
   </section>
   <section id="writing">
     <h2>Engineering notes</h2>
@@ -17,19 +39,7 @@ const featured = notes.find(note => note.frontmatter.featured);
       <h3><a href={featured.url}>{featured.frontmatter.title}</a></h3>
       <p>{featured.frontmatter.description}</p>
     </article>}
-    <p><a href="/writing/">All engineering notes</a></p>
-  </section>
-  <section id="work">
-    <h2>Selected work</h2>
-    <h3>MyDigicel App</h3>
-    <p>I develop the Flutter app that Digicel customers use across multiple markets. My work spans signing in, managing accounts, buying plans, and paying bills on iOS and Android. Alongside that customer-facing work, I’ve updated native dependencies, build pipelines, and tests to keep the app shipping through Flutter, Android, and Xcode upgrades.</p>
-    <p>MyDigicel has 10 million or more Android downloads. <a href="https://play.google.com/store/apps/details?id=com.digicel.selfcare.mobile">View MyDigicel on Google Play</a></p>
-    <h3>MyDigicel Web</h3>
-    <p>I build self-service journeys from the customer’s first sign-in through to a payment receipt. Across markets, phone-number rules, available plans, and the way prices and taxes appear can differ. My work has included carrying those rules through checkout, supporting recurring payments, and instrumenting the steps customers take.</p>
-    <h3>Digicel SDK integrations</h3>
-    <p>I work on both sides of an SDK integration: the app that calls it and the library that exposes the underlying platform. Across Digicel ID, Ada, Swrve, and mAdme, I’ve worked on identity, chat, in-app messaging, and notifications. That work has ranged from exposing native features to Flutter to replacing and retiring integrations as the app evolved.</p>
-    <h3>Commercial Billing Portal</h3>
-    <p>I’m the sole developer on a Laravel portal supporting billing operations worth billions. I work across the whole workflow, from corporate account access and subscription changes to invoice and payment imports. When moving an existing workflow to the web, I check what staff can review, correct, and submit, including when an uploaded file has a mix of usable and invalid rows.</p>
+    <a href="/writing/">Browse all notes →</a>
   </section>
   <section id="about">
     <h2>About</h2>
