@@ -2,27 +2,33 @@
 import Page from "../layouts/Page.astro";
 const notes = Object.values(import.meta.glob("./writing/*.md", { eager: true }))
   .sort((a, b) => b.frontmatter.date.localeCompare(a.frontmatter.date));
+const featured = notes.find(note => note.frontmatter.featured);
+const otherNotes = notes.filter(note => note !== featured);
 ---
 <Page title="Work and writing" description="Software projects and engineering notes by Xavere Ricketts, a developer based in Jamaica.">
   <section class="intro">
     <p class="label">Xavere Ricketts · Software developer in Jamaica</p>
     <h1>Work <em>&amp;</em> writing.</h1>
-    <p>I build web applications and write about the details that make them work for the people using them.</p>
+    <p>I build mobile and web applications. Here are a few things I’ve worked on and the engineering decisions behind them.</p>
+  </section>
+  <section id="writing">
+    <h2>Engineering notes</h2>
+    {featured && <article class="featured">
+      <h3><a href={featured.url}>{featured.frontmatter.title}</a></h3>
+      <p>{featured.frontmatter.description}</p>
+    </article>}
+    {otherNotes.map(note => <p><a href={note.url}>{note.frontmatter.title}</a></p>)}
   </section>
   <section id="work">
     <h2>Selected work</h2>
-    <h3>Business billing portal</h3>
-    <p>As the sole developer on a Laravel portal, I work on invoice imports, account management, and moving existing workflows to a new interface.</p>
-    <h3><a href="https://github.com/YouGotMyBluePixel/byxav">By Xav</a></h3>
-    <p>This portfolio pairs an Astro site with a Markdown notebook. Each article has its own page and appears in the writing index when the site builds.</p>
-  </section>
-  <section id="writing">
-    <h2>Writing</h2>
-    {notes.map(note => <article><h3><a href={note.url}>{note.frontmatter.title}</a></h3><p>{note.frontmatter.description}</p></article>)}
+    <h3>MyDigicel</h3>
+    <p>I work on Digicel’s mobile app in Flutter. One change I made was to the plan-gifting receipt: when someone sends a plan to another phone, the confirmation shows the recipient’s number. I’ve also worked on making biometric sign-in more reliable when the login screen opens.</p>
+    <h3>Commercial Billing Portal</h3>
+    <p>I’m the sole developer on a Laravel portal used in billing operations worth billions. My work includes reviewing imported payments, keeping large uploads responsive, and preserving the steps customers rely on when older workflows move to the web.</p>
   </section>
   <section id="about">
     <h2>About</h2>
-    <p>I'm Xavere, a software developer based in Jamaica. My work spans PHP, Laravel, and the tests that help me change business software safely.</p>
+    <p>I'm Xavere, a software developer based in Jamaica. I write about the details that connect a screen to the work someone came there to do.</p>
     <a href="https://github.com/YouGotMyBluePixel">Find me on GitHub</a>
   </section>
 </Page>

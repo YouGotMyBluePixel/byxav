@@ -23,3 +23,4 @@ p { max-width: 42rem; font-size: 1.12rem; }
 .essay { max-width: 43rem; margin: 4rem auto; }
 .essay h1 { font-size: clamp(3rem, 7vw, 5rem); }
 .essay h2 { margin-top: 2.3rem; font-family: inherit; font-size: 1.4rem; }
+.featured h3 { max-width: 23ch; font-size: clamp(2rem, 5vw, 3.2rem); }
