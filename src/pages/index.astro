@@ -7,39 +7,8 @@ const featured = notes.find(note => note.frontmatter.featured);
 ---
 <Page title="Work and writing" description="Software projects and engineering notes by Xavere Ricketts, a developer based in Jamaica.">
   <section class="intro">
-    <p class="label">Xavere Ricketts · Software developer in Jamaica</p>
-    <h1>Work <em>&amp;</em> writing.</h1>
-    <p>I build software for customers, the teams who serve them, and other developers. My work ranges from mobile apps used across several markets to a commercial portal I rewrote as its sole developer. I also make time for smaller projects, including a storefront and a game.</p>
-    <div class="intro-links"><a href="#work">Explore my work ↓</a><a href="/writing/">Read my writing →</a></div>
-  </section>
-  <section id="work">
-    <h2>Selected work</h2>
-    <article class="project">
-      <h3>Commercial Billing Portal</h3>
-      <div>
-        <p>I rewrote a commercial billing portal as its sole developer. It supports billing operations worth billions. My responsibility ran from understanding how staff used the old system to building its replacement in Laravel and getting it into production.</p>
-        {featured && <a href={featured.url}>Read about the rewrite →</a>}
-      </div>
-    </article>
-    <article class="project">
-      <h3>MyDigicel App &amp; MyDigicel Web</h3>
-      <div>
-        <p>Since 2022, I’ve worked on the iOS, Android, and web products that Digicel customers use to manage their service. We maintain shared software across markets, so part of my job is working out which changes belong in the common product and where a market needs different behavior.</p>
-        <a href="https://play.google.com/store/apps/details?id=com.digicel.selfcare.mobile">View MyDigicel on Google Play</a>
-      </div>
-    </article>
-    <article class="project">
-      <h3>Digicel SDKs &amp; backend services</h3>
-      <div><p>I maintain libraries that connect Flutter apps to native iOS and Android SDKs. I’ve worked on four integration families, including Digicel ID, and contributed to the backend services behind self-service, billing, and payments. That gives me experience on both sides of the APIs our apps depend on.</p></div>
-    </article>
-    <article class="project">
-      <h3>Customer Self-Service Portal</h3>
-      <div><p>Alongside the commercial rewrite, I contribute to a separate web portal for individual customers. My work spans the customer-facing application, its connections to backend systems, and the configuration used to deploy it.</p></div>
-    </article>
-    <article class="project">
-      <h3>Independent &amp; early projects</h3>
-      <div><p>I built a storefront and its admin tools, worked on a Roblox game, and contributed to a scheduling application as part of a group project. I like working at this scale too. On a storefront, the person maintaining the catalogue is as much a user as the person browsing it.</p></div>
-    </article>
+    <h1>Hi, I’m <em>Xavere.</em></h1>
+    <p>I’m a software developer in Jamaica. This is where I write about things I’ve built and what I’ve learned along the way.</p>
   </section>
   <section id="writing">
     <h2>Engineering notes</h2>
@@ -47,11 +16,45 @@ const featured = notes.find(note => note.frontmatter.featured);
       <h3><a href={featured.url}>{featured.frontmatter.title}</a></h3>
       <p>{featured.frontmatter.description}</p>
     </article>}
+    <ul class="reading-list">
+      {notes.filter(note => note !== featured).slice(0, 3).map(note =>
+        <li><a href={note.url}>{note.frontmatter.title}</a></li>
+      )}
+    </ul>
     <a href="/writing/">Browse all notes →</a>
+  </section>
+  <section id="work">
+    <h2>Selected work</h2>
+    <article class="project">
+      <h3>Commercial Billing Portal</h3>
+      <div>
+        <p>I was the sole developer on the rewrite of a portal that supports billing operations worth billions. Much of the work was understanding what people needed to carry over from the old system.</p>
+        {featured && <a href={featured.url}>Read about the rewrite →</a>}
+      </div>
+    </article>
+    <article class="project">
+      <h3>MyDigicel App &amp; MyDigicel Web</h3>
+      <div>
+        <p>I work on the mobile app and website that Digicel customers use across several markets.</p>
+        <a href="https://play.google.com/store/apps/details?id=com.digicel.selfcare.mobile">View MyDigicel on Google Play</a>
+      </div>
+    </article>
+    <article class="project">
+      <h3>Digicel SDKs &amp; backend services</h3>
+      <div><p>I maintain SDKs used across Digicel’s mobile apps and contribute to the services behind its customer products.</p></div>
+    </article>
+    <article class="project">
+      <h3>Customer Self-Service Portal</h3>
+      <div><p>I work on a customer portal, from the screens people use to the services and releases that keep it running.</p></div>
+    </article>
+    <article class="project">
+      <h3>Independent &amp; early projects</h3>
+      <div><p>My other projects include a storefront, a game, and a scheduling app I worked on with a team.</p></div>
+    </article>
   </section>
   <section id="about">
     <h2>About</h2>
-    <p>I’m Xavere, a software developer based in Jamaica. I write about the parts of engineering that are easy to miss in a finished product, like figuring out what people rely on before replacing a system they use every day.</p>
+    <p>I work across web, mobile, and backend systems. Some days that means maintaining a library other developers depend on. Other days it means sitting down with an old application and figuring out what makes it worth keeping.</p>
     <a href="https://github.com/YouGotMyBluePixel">Find me on GitHub</a>
   </section>
 </Page>
