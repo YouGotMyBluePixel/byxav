@@ -9,28 +9,36 @@ const featured = notes.find(note => note.frontmatter.featured);
   <section class="intro">
     <p class="label">Xavere Ricketts · Software developer in Jamaica</p>
     <h1>Work <em>&amp;</em> writing.</h1>
-    <p>Since 2022, I’ve worked on the web, mobile apps, and SDKs behind MyDigicel. I also build software for the people who manage commercial billing.</p>
+    <p>I build software for customers, the teams who serve them, and other developers. My work ranges from mobile apps used across several markets to a commercial portal I rewrote as its sole developer. I also make time for smaller projects, including a storefront and a game.</p>
     <div class="intro-links"><a href="#work">Explore my work ↓</a><a href="/writing/">Read my writing →</a></div>
   </section>
   <section id="work">
     <h2>Selected work</h2>
     <article class="project">
       <h3>Commercial Billing Portal</h3>
-      <div><p>I’m the sole developer on a Laravel portal supporting billing operations worth billions. I work across the whole workflow, from corporate account access and subscription changes to invoice and payment imports. When moving an existing workflow to the web, I check what staff can review, correct, and submit, including when an uploaded file has a mix of usable and invalid rows.</p>
-      {featured && <a href={featured.url}>Read about the rewrite →</a>}</div>
+      <div>
+        <p>I rewrote a commercial billing portal as its sole developer. It supports billing operations worth billions. My responsibility ran from understanding how staff used the old system to building its replacement in Laravel and getting it into production.</p>
+        {featured && <a href={featured.url}>Read about the rewrite →</a>}
+      </div>
     </article>
     <article class="project">
-      <h3>MyDigicel App</h3>
-      <div><p>I develop the Flutter app that Digicel customers use across multiple markets. My work spans signing in, managing accounts, buying plans, and paying bills on iOS and Android. Alongside that customer-facing work, I’ve updated native dependencies, build pipelines, and tests to keep the app shipping through Flutter, Android, and Xcode upgrades.</p>
-    <p>MyDigicel has 10 million or more Android downloads. <a href="https://play.google.com/store/apps/details?id=com.digicel.selfcare.mobile">View MyDigicel on Google Play</a></p></div>
+      <h3>MyDigicel App &amp; MyDigicel Web</h3>
+      <div>
+        <p>Since 2022, I’ve worked on the iOS, Android, and web products that Digicel customers use to manage their service. We maintain shared software across markets, so part of my job is working out which changes belong in the common product and where a market needs different behavior.</p>
+        <a href="https://play.google.com/store/apps/details?id=com.digicel.selfcare.mobile">View MyDigicel on Google Play</a>
+      </div>
     </article>
     <article class="project">
-      <h3>MyDigicel Web</h3>
-      <div><p>I build self-service journeys from the customer’s first sign-in through to a payment receipt. Across markets, phone-number rules, available plans, and the way prices and taxes appear can differ. My work has included carrying those rules through checkout, supporting recurring payments, and instrumenting the steps customers take.</p></div>
+      <h3>Digicel SDKs &amp; backend services</h3>
+      <div><p>I maintain libraries that connect Flutter apps to native iOS and Android SDKs. I’ve worked on four integration families, including Digicel ID, and contributed to the backend services behind self-service, billing, and payments. That gives me experience on both sides of the APIs our apps depend on.</p></div>
     </article>
     <article class="project">
-      <h3>Digicel SDK integrations</h3>
-      <div><p>I work on both sides of an SDK integration: the app that calls it and the library that exposes the underlying platform. Across Digicel ID, Ada, Swrve, and mAdme, I’ve worked on identity, chat, in-app messaging, and notifications. That work has ranged from exposing native features to Flutter to replacing and retiring integrations as the app evolved.</p></div>
+      <h3>Customer Self-Service Portal</h3>
+      <div><p>Alongside the commercial rewrite, I contribute to a separate web portal for individual customers. My work spans the customer-facing application, its connections to backend systems, and the configuration used to deploy it.</p></div>
+    </article>
+    <article class="project">
+      <h3>Independent &amp; early projects</h3>
+      <div><p>I built a storefront and its admin tools, worked on a Roblox game, and contributed to a scheduling application as part of a group project. I like working at this scale too. On a storefront, the person maintaining the catalogue is as much a user as the person browsing it.</p></div>
     </article>
   </section>
   <section id="writing">
@@ -43,7 +51,7 @@ const featured = notes.find(note => note.frontmatter.featured);
   </section>
   <section id="about">
     <h2>About</h2>
-    <p>I'm Xavere, a software developer based in Jamaica. I write about the details that connect a screen to the work someone came there to do.</p>
+    <p>I’m Xavere, a software developer based in Jamaica. I write about the parts of engineering that are easy to miss in a finished product, like figuring out what people rely on before replacing a system they use every day.</p>
     <a href="https://github.com/YouGotMyBluePixel">Find me on GitHub</a>
   </section>
 </Page>
