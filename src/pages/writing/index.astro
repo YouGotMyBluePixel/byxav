@@ -5,10 +5,10 @@ const notes = Object.values(import.meta.glob("./*.md", { eager: true }))
     || Number(Boolean(b.frontmatter.featured)) - Number(Boolean(a.frontmatter.featured))
     || a.frontmatter.title.localeCompare(b.frontmatter.title));
 ---
-<Page title="Engineering notes" description="Xavere Ricketts writes about maintaining mobile SDKs, testing business software, and building for the people using it.">
+<Page title="Writing" description="Essays by Xavere Ricketts on building apps, maintaining shared software, and rewriting systems people rely on.">
   <section class="intro">
-    <h1>Engineering <em>notes.</em></h1>
-    <p>Notes from maintaining shared software, rewriting systems, and learning how people use what I build.</p>
+    <h1>Writing<em>.</em></h1>
+    <p>Notes from my work as a developer. Most start with a small question that took some digging to answer.</p>
   </section>
   {notes.map(note => <article class="note-row">
     <h3><a href={note.url}>{note.frontmatter.title}</a></h3>

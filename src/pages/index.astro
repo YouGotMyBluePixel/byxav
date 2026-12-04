@@ -5,13 +5,13 @@ const notes = Object.values(import.meta.glob("./writing/*.md", { eager: true }))
 const featured = notes.find(note => note.frontmatter.featured);
 
 ---
-<Page title="Work and writing" description="Software projects and engineering notes by Xavere Ricketts, a developer based in Jamaica.">
+<Page title="Xavere Ricketts" description="Writing and selected projects by Xavere Ricketts, a software developer in Jamaica.">
   <section class="intro">
     <h1>Hi, I’m <em>Xavere.</em></h1>
-    <p>I’m a software developer in Jamaica. This is where I write about things I’ve built and what I’ve learned along the way.</p>
+    <p>I’m a software developer based in Jamaica. I build for the web and mobile, and write about what it takes to keep software working as it changes.</p>
   </section>
   <section id="writing">
-    <h2>Engineering notes</h2>
+    <h2>Writing</h2>
     {featured && <article class="featured">
       <h3><a href={featured.url}>{featured.frontmatter.title}</a></h3>
       <p>{featured.frontmatter.description}</p>
@@ -21,40 +21,40 @@ const featured = notes.find(note => note.frontmatter.featured);
         <li><a href={note.url}>{note.frontmatter.title}</a></li>
       )}
     </ul>
-    <a href="/writing/">Browse all notes →</a>
+    <a href="/writing/">All posts →</a>
   </section>
   <section id="work">
     <h2>Selected work</h2>
     <article class="project">
       <h3>Commercial Billing Portal</h3>
       <div>
-        <p>I was the sole developer on the rewrite of a portal that supports billing operations worth billions. Much of the work was understanding what people needed to carry over from the old system.</p>
-        {featured && <a href={featured.url}>Read about the rewrite →</a>}
+        <p>I rewrote the software a commercial billing team uses to manage billions in billing activity. As the sole developer, I took it from the existing system through to the production release.</p>
+        {featured && <a href={featured.url}>Inside the rewrite →</a>}
       </div>
     </article>
     <article class="project">
-      <h3>MyDigicel App &amp; MyDigicel Web</h3>
+      <h3>MyDigicel</h3>
       <div>
-        <p>I work on the mobile app and website that Digicel customers use across several markets.</p>
-        <a href="https://play.google.com/store/apps/details?id=com.digicel.selfcare.mobile">View MyDigicel on Google Play</a>
+        <p>Since 2022, I’ve helped build and maintain MyDigicel on iOS, Android, and the web. Customers across several markets use it to manage their mobile service.</p>
+        <a href="https://play.google.com/store/apps/details?id=com.digicel.selfcare.mobile">MyDigicel on Google Play</a>
       </div>
     </article>
     <article class="project">
       <h3>Digicel SDKs &amp; backend services</h3>
-      <div><p>I maintain SDKs used across Digicel’s mobile apps and contribute to the services behind its customer products.</p></div>
+      <div><p>Some of my work at Digicel ships inside other software. I maintain the SDKs our mobile apps rely on and contribute to the backend services those apps share.</p></div>
     </article>
     <article class="project">
       <h3>Customer Self-Service Portal</h3>
-      <div><p>I work on a customer portal, from the screens people use to the services and releases that keep it running.</p></div>
+      <div><p>This is the customer side of my portal work. I help people manage their accounts online, working across the web application, its backend integrations, and deployment.</p></div>
     </article>
     <article class="project">
-      <h3>Independent &amp; early projects</h3>
-      <div><p>My other projects include a storefront, a game, and a scheduling app I worked on with a team.</p></div>
+      <h3>Other projects</h3>
+      <div><p>I’ve also built an online storefront, worked on a game, and developed a scheduling app with a team.</p></div>
     </article>
   </section>
   <section id="about">
     <h2>About</h2>
-    <p>I work across web, mobile, and backend systems. Some days that means maintaining a library other developers depend on. Other days it means sitting down with an old application and figuring out what makes it worth keeping.</p>
-    <a href="https://github.com/YouGotMyBluePixel">Find me on GitHub</a>
+    <p>I’m Xavere Ricketts. The projects I learn the most from are often the ones somebody already depends on. I like figuring out how a system came to work the way it does, then finding a way to change it without making someone’s day harder.</p>
+    <a href="https://github.com/YouGotMyBluePixel">My GitHub profile</a>
   </section>
 </Page>

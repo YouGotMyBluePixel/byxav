@@ -1,20 +1,18 @@
 ---
 layout: ../../layouts/Page.astro
-title: Whose number is on the receipt?
+title: Whose number belongs on the receipt?
 date: "2026-12-04"
-description: A plan gift involves two phone numbers. Which one would you look for after sending a gift?
+description: A gift in MyDigicel taught me to give two people different roles in a test.
 ---
 
-When I send a mobile plan to someone else, I already know my own number. The number I look for on the receipt is theirs. That distinction is easy to miss when building a screen that also handles plans people buy for themselves.
+If I send you a mobile plan, the first thing I look for on the receipt is your number. I want to know that I sent it to the right person.
 
-I worked on this in MyDigicel. The summary screen could read a perfectly valid phone number from the account currently selected in the app. For a gift, that answered the wrong question. The person sending the plan and the person receiving it could be different, even though both numbers looked equally plausible on screen.
+In MyDigicel, a purchase summary could get a phone number from the currently selected account. For an ordinary purchase, that made sense. A gift introduced a second person. Both numbers were valid, and either one looked perfectly reasonable on a receipt.
 
-## Carry the detail through the action
+## Keep the recipient with the gift
 
-By the time the app submits a gift, it already knows the recipient. I changed the gifting flow so it carries that number through to the summary. Other plan flows can still use the selected account. If I’m sending you a gift, the number on my receipt now comes from the same choice I made when I picked you.
+When I choose who gets the plan, the app already has the answer the receipt needs. I changed the gifting flow to carry that number through to the summary. A purchase for my own account could keep using the selected account.
 
-## Give the test two different people
+The easiest way to miss the difference is to test with a single number. I’d sign in as one person, send the plan to another, and read the receipt as the sender. Then I’d buy a plan for myself and check that receipt too.
 
-The test I’d choose starts with one person signed in and a different person receiving the gift. I’d check that the receipt identifies the recipient, then exercise an ordinary purchase for the signed-in account. Using the same number for both people would let either implementation pass.
-
-If I only had one test account handy, I’d make a point of setting up a second one for this. Seeing my own number on both screens is exactly how I could miss the problem.
+I still like the question that exposed the issue. If you’d just spent your own money sending someone a gift, what would you look for before you closed the screen?

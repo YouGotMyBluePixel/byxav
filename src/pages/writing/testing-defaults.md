@@ -1,20 +1,18 @@
 ---
 layout: ../../layouts/Page.astro
-title: The first test I’d run on a migrated form
+title: The field I leave alone
 date: "2026-12-04"
-description: How an order form can pass a request test and still leave a customer stuck.
+description: A small browser test for a default value, and the second test that keeps it honest.
 ---
 
-Here’s a made-up order form I use to explain a migration problem. Picking a product fills in a quantity of one. If I want a single item, I can pick it and press Save without ever touching the quantity field.
+Imagine an order form where picking a product gives you a quantity of one. How would you test it?
 
-During a migration, it’s easy to write a request test that sends both the product ID and the quantity. That test can pass even when the new screen leaves the quantity blank. The server accepts a valid order. The customer still can’t place one using the steps they know.
+My first impulse is to send an order with a product and a quantity, then check what the server saved. That’s a reasonable test of the server. But I’ve just supplied the very thing I wanted to check.
 
-## Leave the quantity alone
+## One order, two ways
 
-My first browser test would open a fresh form, select a product, and press Save without touching the quantity. Then I’d look up the saved order and check that it contains one unit of the selected product. A success banner alone can’t tell me what was saved.
+For the first order, I’d open the form, pick a product, and press Save. I’d leave the quantity field alone. Then I’d open the saved order and check the product and quantity. That catches both a blank field that blocks submission and a form that looks right but sends the wrong value.
 
-## Change the default
+For the second order, I’d pick the same product and change the quantity to three. A server that always saves one could pass the first test. It takes a customer changing their mind about how many they want to expose that mistake.
 
-Next I’d enter three and verify that three units were saved. Hard-coding one on the server would pass the first test while quietly discarding the customer’s choice.
-
-When I’m checking a migrated form, I run the one-item case first. If I have to type a value the old screen supplied for me, I’ve already found a difference worth investigating.
+I like this pair when moving a form to a new interface. One order tells me the customer can accept the suggestion. The other tells me it really is a suggestion.

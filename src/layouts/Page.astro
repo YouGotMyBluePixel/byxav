@@ -21,7 +21,7 @@ const pageTitle = frontmatter?.title ?? title;
       </nav>
     </header>
     <main>
-      {frontmatter ? <article class="essay"><p class="label"><a href="/writing/">← Engineering notes</a></p><h1>{pageTitle}</h1><slot /><p><a href="/writing/">Back to writing</a></p></article> : <slot />}
+      {frontmatter ? <article class="essay"><p class="label"><a href="/writing/">← Writing</a></p><h1>{pageTitle}</h1><slot /><p><a href="/writing/">All posts →</a></p></article> : <slot />}
     </main>
   </body>
 </html>
