@@ -6,29 +6,35 @@ const featured = notes.find(note => note.frontmatter.featured);
 
 ---
 <Page title="Xavere Ricketts" description="Writing and selected projects by Xavere Ricketts, a software developer in Jamaica.">
-  <section class="intro">
-    <h1>Hi, I’m <em>Xavere.</em></h1>
-    <p>I’m a software developer based in Jamaica. I build for the web and mobile, and write about what it takes to keep software working as it changes.</p>
+  <section class="cover">
+    <div class="introduction">
+      <h1>Hi, I’m <em>Xavere.</em></h1>
+      <p>I’m a software developer in Jamaica. I write about the decisions behind the software I build, from a button on a phone to a system a whole team relies on.</p>
+      <a class="jump" href="#work">Explore my work ↓</a>
+    </div>
+    {featured && <a class="book" href={featured.url}>
+      <span class="book-cover">
+        <span class="book-kicker">Featured essay</span>
+        <span class="book-title">{featured.frontmatter.title}</span>
+        <span class="book-author">Xavere Ricketts <span aria-hidden="true">↗</span></span>
+      </span>
+    </a>}
   </section>
   <section id="writing">
-    <h2>Writing</h2>
-    {featured && <article class="featured">
-      <h3><a href={featured.url}>{featured.frontmatter.title}</a></h3>
-      <p>{featured.frontmatter.description}</p>
-    </article>}
+    <div class="section-head"><h2>More writing</h2><a href="/writing/">All posts →</a></div>
     <ul class="reading-list">
       {notes.filter(note => note !== featured).slice(0, 3).map(note =>
         <li><a href={note.url}>{note.frontmatter.title}</a></li>
       )}
     </ul>
-    <a href="/writing/">All posts →</a>
   </section>
   <section id="work">
     <h2>Selected work</h2>
+    <div class="work-grid">
     <article class="project">
       <h3>Commercial Billing Portal</h3>
       <div>
-        <p>I rewrote the software a commercial billing team uses to manage billions in billing activity. As the sole developer, I took it from the existing system through to the production release.</p>
+        <p>I was the sole developer on the rewrite of a portal used to manage billions in commercial billing. My job was to replace the system while preserving the work people could already do with it.</p>
         {featured && <a href={featured.url}>Inside the rewrite →</a>}
       </div>
     </article>
@@ -41,16 +47,17 @@ const featured = notes.find(note => note.frontmatter.featured);
     </article>
     <article class="project">
       <h3>Digicel SDKs &amp; backend services</h3>
-      <div><p>Some of my work at Digicel ships inside other software. I maintain the SDKs our mobile apps rely on and contribute to the backend services those apps share.</p></div>
+      <div><p>I also work on the libraries and services behind Digicel’s apps. When the mobile platforms change, I help keep those shared pieces working for the developers who use them.</p></div>
     </article>
     <article class="project">
       <h3>Customer Self-Service Portal</h3>
-      <div><p>This is the customer side of my portal work. I help people manage their accounts online, working across the web application, its backend integrations, and deployment.</p></div>
+      <div><p>I help maintain a separate portal where customers manage their own accounts. I work on both the website they see and the services that keep it running.</p></div>
     </article>
     <article class="project">
       <h3>Other projects</h3>
       <div><p>I’ve also built an online storefront, worked on a game, and developed a scheduling app with a team.</p></div>
     </article>
+    </div>
   </section>
   <section id="about">
     <h2>About</h2>

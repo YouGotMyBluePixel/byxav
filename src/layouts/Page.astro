@@ -11,7 +11,7 @@ const pageTitle = frontmatter?.title ?? title;
     <meta name="description" content={frontmatter?.description ?? description} />
     <title>{pageTitle} · By Xav</title>
   </head>
-  <body>
+  <body id="top">
     <header>
       <a class="brand" href="/">By Xav</a>
       <nav aria-label="Main navigation">
@@ -21,7 +21,8 @@ const pageTitle = frontmatter?.title ?? title;
       </nav>
     </header>
     <main>
-      {frontmatter ? <article class="essay"><p class="label"><a href="/writing/">← Writing</a></p><h1>{pageTitle}</h1><slot /><p><a href="/writing/">All posts →</a></p></article> : <slot />}
+      {frontmatter ? <article class="essay"><p class="label"><a href="/writing/">← Writing</a></p><h1>{pageTitle}</h1><p class="byline">Xavere Ricketts · <time datetime={frontmatter.date}>{new Date(frontmatter.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time></p><slot /><p><a href="/writing/">All posts →</a></p></article> : <slot />}
     </main>
+    <footer><a class="brand" href="/">By Xav</a><a href="#top">Back to top ↑</a></footer>
   </body>
 </html>
