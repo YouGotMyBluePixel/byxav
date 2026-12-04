@@ -5,7 +5,7 @@ date: "2026-12-04"
 description: How an order form can pass a request test and still leave a customer stuck.
 ---
 
-Imagine an order form where selecting a product fills in a quantity of one. A customer buying one item can choose the product and press Save.
+Here’s a made-up order form I use to explain a migration problem. Picking a product fills in a quantity of one. If I want a single item, I can pick it and press Save without ever touching the quantity field.
 
 During a migration, it’s easy to write a request test that sends both the product ID and the quantity. That test can pass even when the new screen leaves the quantity blank. The server accepts a valid order. The customer still can’t place one using the steps they know.
 
@@ -17,4 +17,4 @@ My first browser test would open a fresh form, select a product, and press Save 
 
 Next I’d enter three and verify that three units were saved. Hard-coding one on the server would pass the first test while quietly discarding the customer’s choice.
 
-Together, the tests answer two questions. What happens when a customer accepts the suggested value? What happens when they change it?
+When I’m checking a migrated form, I run the one-item case first. If I have to type a value the old screen supplied for me, I’ve already found a difference worth investigating.
