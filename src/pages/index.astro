@@ -1,67 +1,50 @@
 ---
 import Page from "../layouts/Page.astro";
 const notes = Object.values(import.meta.glob("./writing/*.md", { eager: true }))
-  .sort((a, b) => b.frontmatter.date.localeCompare(a.frontmatter.date));
-const featured = notes.find(note => note.frontmatter.featured);
-
+  .sort((a, b) => b.frontmatter.date.localeCompare(a.frontmatter.date)
+    || Number(Boolean(b.frontmatter.featured)) - Number(Boolean(a.frontmatter.featured)));
 ---
-<Page title="Xavere Ricketts" description="Writing and selected projects by Xavere Ricketts, a software developer in Jamaica.">
-  <section class="cover">
-    <div class="introduction">
-      <h1>Hi, I’m <em>Xavere.</em></h1>
-      <p>I’m a software developer in Jamaica. I write about the decisions behind the software I build, from a button on a phone to a system a whole team relies on.</p>
-      <a class="jump" href="#work">Explore my work ↓</a>
+<Page title="Xavere Ricketts" description="Selected software projects and engineering essays by Xavere Ricketts, based in Jamaica.">
+  <div class="portfolio">
+    <section class="profile" id="about" aria-labelledby="profile-name">
+      <p class="location">Based in Jamaica</p>
+      <h1 id="profile-name">Xavere<br /><em>Ricketts</em></h1>
+      <p class="role">Software developer</p>
+      <p>I build and maintain web and mobile software. My work spans telecom products used across markets, the SDKs behind them, and billing systems that businesses depend on.</p>
+      <a href="https://github.com/YouGotMyBluePixel">GitHub ↗</a>
+    </section>
+    <div class="portfolio-body">
+      <section id="work">
+        <h2>Selected work</h2>
+        <article class="project lead-project">
+          <h3>Commercial Billing Portal</h3>
+          <p>As the sole developer, I took a commercial billing portal from its legacy implementation through a Laravel rewrite and into production. The system supports billing operations worth billions.</p>
+          <a href="/writing/rewriting-a-commercial-portal/">Inside the rewrite →</a>
+        </article>
+        <article class="project">
+          <h3>MyDigicel</h3>
+          <p>Since 2022, I’ve developed MyDigicel across iOS, Android, and the web. I maintain a shared product across markets with different plans, pricing, and account rules.</p>
+          <a href="https://play.google.com/store/apps/details?id=com.digicel.selfcare.mobile">View the Android app ↗</a>
+        </article>
+        <article class="project">
+          <h3>Digicel SDKs &amp; services</h3>
+          <p>I maintain the Flutter integrations that connect Digicel’s apps to native iOS and Android SDKs. My work also extends to the backend services behind customer accounts and billing.</p>
+        </article>
+        <article class="project">
+          <h3>Customer Self-Service Portal</h3>
+          <p>I develop and deploy a web portal for individual customers, with responsibility across the application, its backend integrations, and release configuration.</p>
+        </article>
+        <aside class="other-work">
+          <h3>Independent &amp; collaborative work</h3>
+          <p>I built an online storefront and its admin tools, contributed to a Roblox game, and developed a scheduling application with a team.</p>
+        </aside>
+      </section>
+      <section id="writing">
+        <div class="section-head"><h2>Writing</h2><a href="/writing/">All posts →</a></div>
+        <ul class="reading-list">
+          {notes.map(note => <li><a href={note.url}>{note.frontmatter.title}</a></li>)}
+        </ul>
+      </section>
     </div>
-    {featured && <a class="book" href={featured.url}>
-      <span class="book-cover">
-        <span class="book-kicker">Featured essay</span>
-        <span class="book-title">{featured.frontmatter.title}</span>
-        <span class="book-author">Xavere Ricketts <span aria-hidden="true">↗</span></span>
-      </span>
-    </a>}
-  </section>
-  <section id="writing">
-    <div class="section-head"><h2>More writing</h2><a href="/writing/">All posts →</a></div>
-    <ul class="reading-list">
-      {notes.filter(note => note !== featured).slice(0, 3).map(note =>
-        <li><a href={note.url}>{note.frontmatter.title}</a></li>
-      )}
-    </ul>
-  </section>
-  <section id="work">
-    <h2>Selected work</h2>
-    <div class="work-grid">
-    <article class="project">
-      <h3>Commercial Billing Portal</h3>
-      <div>
-        <p>I was the sole developer on the rewrite of a portal used to manage billions in commercial billing. My job was to replace the system while preserving the work people could already do with it.</p>
-        {featured && <a href={featured.url}>Inside the rewrite →</a>}
-      </div>
-    </article>
-    <article class="project">
-      <h3>MyDigicel</h3>
-      <div>
-        <p>Since 2022, I’ve helped build and maintain MyDigicel on iOS, Android, and the web. Customers across several markets use it to manage their mobile service.</p>
-        <a href="https://play.google.com/store/apps/details?id=com.digicel.selfcare.mobile">MyDigicel on Google Play</a>
-      </div>
-    </article>
-    <article class="project">
-      <h3>Digicel SDKs &amp; backend services</h3>
-      <div><p>I also work on the libraries and services behind Digicel’s apps. When the mobile platforms change, I help keep those shared pieces working for the developers who use them.</p></div>
-    </article>
-    <article class="project">
-      <h3>Customer Self-Service Portal</h3>
-      <div><p>I help maintain a separate portal where customers manage their own accounts. I work on both the website they see and the services that keep it running.</p></div>
-    </article>
-    <article class="project">
-      <h3>Other projects</h3>
-      <div><p>I’ve also built an online storefront, worked on a game, and developed a scheduling app with a team.</p></div>
-    </article>
-    </div>
-  </section>
-  <section id="about">
-    <h2>About</h2>
-    <p>I’m Xavere Ricketts. The projects I learn the most from are often the ones somebody already depends on. I like figuring out how a system came to work the way it does, then finding a way to change it without making someone’s day harder.</p>
-    <a href="https://github.com/YouGotMyBluePixel">My GitHub profile</a>
-  </section>
+  </div>
 </Page>
