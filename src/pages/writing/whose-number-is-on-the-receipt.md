@@ -2,12 +2,13 @@
 layout: ../../layouts/Page.astro
 title: Whose number belongs on the receipt?
 date: "2026-12-04"
+workPeriod: "November 2026"
 description: A gift in MyDigicel taught me to give two people different roles in a test.
 ---
 
 If I send you a mobile plan, the first thing I look for on the receipt is your number. I want to know that I sent it to the right person.
 
-In MyDigicel, a purchase summary could get a phone number from the currently selected account. For an ordinary purchase, that made sense. A gift introduced a second person. Both numbers were valid, and either one looked perfectly reasonable on a receipt.
+About 3 million customers use MyDigicel each month across 21 countries. The detail that mattered for this change was how much of the app those markets share. A purchase summary could get a phone number from the currently selected account. For an ordinary purchase, that made sense. A gift introduced a second person. Both numbers were valid, and either one looked perfectly reasonable on a receipt.
 
 ## Keep the recipient with the gift
 

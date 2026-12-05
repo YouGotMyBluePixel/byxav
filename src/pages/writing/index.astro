@@ -12,6 +12,7 @@ const notes = Object.values(import.meta.glob("./*.md", { eager: true }))
   </section>
   {notes.map(note => <article class="note-row">
     <h3><a href={note.url}>{note.frontmatter.title}</a></h3>
+    {note.frontmatter.workPeriod && <small>Project work · {note.frontmatter.workPeriod}</small>}
     <p>{note.frontmatter.description}</p>
   </article>)}
 </Page>

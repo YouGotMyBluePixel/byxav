@@ -2,11 +2,12 @@
 layout: ../../layouts/Page.astro
 title: What I needed to know before a rewrite
 date: "2026-12-04"
+workPeriod: "2025–2026"
 featured: true
 description: The old portal was also a record of how people worked. Reading the code only got me part of the way there.
 ---
 
-Rewriting a commercial billing portal is the hardest project I’ve taken on. I was the sole developer. I could trace a request through the old application and explain exactly what it saved. The harder question was how someone got there on an ordinary workday.
+Rewriting a commercial billing portal is the hardest project I’ve taken on. I was the sole developer on a system supporting billions in billing activity. I could trace a request through the old application and explain exactly what it saved. The harder question was how someone got there on an ordinary workday.
 
 Here’s a fictional example. A librarian opens Tuesday on a calendar and books a room. The booking form already knows it’s for Tuesday. Years later, someone rebuilds the form. It still has a room, a date, and a Save button. It opens with today’s date.
 

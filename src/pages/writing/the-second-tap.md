@@ -2,6 +2,7 @@
 layout: ../../layouts/Page.astro
 title: What happens after Cancel?
 date: "2026-12-04"
+workPeriod: "June 2025"
 description: A file picker worked on the first tap. The interesting part was getting a second turn.
 ---
 
