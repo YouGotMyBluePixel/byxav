@@ -13,6 +13,10 @@ In MyDigicel, a purchase summary could get a phone number from the currently sel
 
 When I choose who gets the plan, the app already has the answer the receipt needs. I changed the gifting flow to carry that number through to the summary. A purchase for my own account could keep using the selected account.
 
+The scope of the change mattered. The summary was shared by several purchase paths. Changing the meaning of the selected account would have affected callers that had no concept of a recipient. Instead, the gift supplies one additional piece of context when it opens the summary. Existing callers can keep using the account they already selected.
+
+There was more than one route through gifting. In one path I could use the same recipient value for the purchase request and the summary. Another path already held the recipient as part of its purchase state. Both needed to supply it when opening the receipt. Fixing the screen alone would have left the result dependent on which route the customer took.
+
 The easiest way to miss the difference is to test with a single number. I’d sign in as one person, send the plan to another, and read the receipt as the sender. Then I’d buy a plan for myself and check that receipt too.
 
 ## Choose data that can prove you wrong

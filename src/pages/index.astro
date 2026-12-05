@@ -36,6 +36,7 @@ const featured = notes.find(note => note.frontmatter.featured);
       <h3>Commercial Billing Portal</h3>
       <div>
         <p>I was the sole developer on the rewrite of a portal used to manage billions in commercial billing. I took the Laravel application through to production. The engineering challenge was tracing business rules across the old frontend and backend, then verifying that the replacement carried them through.</p>
+        <p>I could follow a discrepancy from the screen a user opened to the record the system saved. That mattered during migration. Matching two screens was straightforward. Establishing that staff could still complete a day’s work took a different kind of testing.</p>
         {featured && <a href={featured.url}>Inside the rewrite →</a>}
       </div>
     </article>
@@ -43,20 +44,24 @@ const featured = notes.find(note => note.frontmatter.featured);
       <h3>MyDigicel</h3>
       <div>
         <p>Since 2022, I’ve developed MyDigicel across iOS, Android, and the web. The same product serves several markets. My work spans the shared application, the rules that vary by market, and the release tooling that keeps those versions shipping.</p>
+        <p>A change that makes sense for one market can be wrong for another. I work across the Flutter app and web client to decide which behavior belongs in the shared product and where a market needs its own rule. Maintaining the mobile builds also means carrying those decisions through Android and iOS upgrades.</p>
         <a href="https://play.google.com/store/apps/details?id=com.digicel.selfcare.mobile">MyDigicel on Google Play</a>
       </div>
     </article>
     <article class="project">
       <h3>Digicel SDKs &amp; backend services</h3>
-      <div><p>I maintain Flutter integrations for native iOS and Android SDKs and contribute to the services behind Digicel’s customer products. An upgrade can change what an app receives from the platform, even when the Dart interface stays the same.</p></div>
+      <div><p>I maintain Flutter integrations for native iOS and Android SDKs and contribute to the services behind Digicel’s customer products. An upgrade can change what an app receives from the platform, even when the Dart interface stays the same.</p>
+        <p>I’ve worked on Digicel ID, Ada, Swrve, and mAdme. The interesting part of maintaining those integrations is owning the handoff in both directions. Opening a native screen is only half the job. The app still needs a meaningful result when someone finishes, cancels, or tries again.</p></div>
     </article>
     <article class="project">
       <h3>Customer Self-Service Portal</h3>
-      <div><p>I develop a separate web portal for customers managing their own accounts. My work spans application code, API integrations, and the deployment configuration used to release changes.</p></div>
+      <div><p>I develop a separate web portal for customers managing their own accounts. My work spans application code, API integrations, and the deployment configuration used to release changes.</p>
+        <p>Here the account, usage, and payment information people see comes from other systems. A customer can refresh a page while a service is still processing a change. The interface has to communicate what it knows at that moment and give the customer a sensible way to check again.</p></div>
     </article>
     <article class="project">
       <h3>Other projects</h3>
-      <div><p>I’ve also built an online storefront, worked on a game, and developed a scheduling app with a team.</p></div>
+      <div><p>I’ve also built an online storefront, worked on a game, and developed a scheduling app with a team.</p>
+        <p>On the storefront I built both the catalogue customers browse and the tools used to maintain it, including image uploads. On the game I worked on preparing playtests and verifying a beta build in the Roblox engine. Those projects gave me two very different views of release readiness, from checking a shop’s catalogue to watching a build run in its intended environment.</p></div>
     </article>
     </div>
   </section>

@@ -19,6 +19,14 @@ To narrow down that kind of bug, I follow the second attempt. Does tapping the b
 
 The distinction I care about at an SDK boundary is between “still waiting” and “finished without a file.” They look identical if all I inspect is the attachment list. They behave very differently when I tap again.
 
-Before changing the integration, I’d trace where the second request stops. If the chat emits it and the native picker never opens, I’d inspect the bridge’s pending-request state. If the picker opens and returns a file, I’d follow delivery back into the chat. Those are two hypotheses with different evidence. Seeing an unresponsive button alone doesn’t establish either one.
+## What changed in the Android integration
+
+In this case the Android side held a callback while the document picker was open. The original result handler checked two conditions together. The result had to belong to our picker, and Android had to report success. That made sense for reading a selected file. It also meant that pressing Back skipped the code that answered the chat.
+
+The fix was to separate two questions. Does this result belong to our request? If it does, how did that request end? A successful selection hands the file reference back to the SDK. Cancelling answers the same callback with an empty result. The chat can finish its pending interaction even though there’s nothing to add to the conversation.
+
+It would be tempting to re-enable the button locally as soon as the picker disappears. The trouble with that approach is that the button and the SDK could then disagree about whether a request is still open. Completing the callback lets the component that asked the question receive the answer.
+
+## Keep the chat alive between taps
 
 For the regression check I’d keep the same chat open throughout. Dismiss the picker, reopen it, select a file, then check the conversation for exactly one attachment. Recreating the chat between attempts could clear the very state the test is meant to exercise.
