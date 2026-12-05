@@ -15,4 +15,10 @@ The chat asks for a file and the phone opens its picker. Choosing a photo sends 
 
 To narrow down that kind of bug, I follow the second attempt. Does tapping the button make another request? Does the phone open the picker? If I choose a file this time, does it appear once in the chat? Each answer narrows the stretch of code I need to read.
 
-That’s also the sequence I’d keep as a regression test. Cancel once, open the picker again, and attach something. The last step checks the thing the person came back to do.
+## An empty result can still finish a request
+
+The distinction I care about at an SDK boundary is between “still waiting” and “finished without a file.” They look identical if all I inspect is the attachment list. They behave very differently when I tap again.
+
+Before changing the integration, I’d trace where the second request stops. If the chat emits it and the native picker never opens, I’d inspect the bridge’s pending-request state. If the picker opens and returns a file, I’d follow delivery back into the chat. Those are two hypotheses with different evidence. Seeing an unresponsive button alone doesn’t establish either one.
+
+For the regression check I’d keep the same chat open throughout. Dismiss the picker, reopen it, select a file, then check the conversation for exactly one attachment. Recreating the chat between attempts could clear the very state the test is meant to exercise.

@@ -15,4 +15,8 @@ When I choose who gets the plan, the app already has the answer the receipt need
 
 The easiest way to miss the difference is to test with a single number. I’d sign in as one person, send the plan to another, and read the receipt as the sender. Then I’d buy a plan for myself and check that receipt too.
 
-I still like the question that exposed the issue. If you’d just spent your own money sending someone a gift, what would you look for before you closed the screen?
+## Choose data that can prove you wrong
+
+Say the selected account ends in 11 and the recipient ends in 42. For the gift, I expect 42 on the summary. For a purchase for myself, I expect 11. I’d assert the number in the recipient field specifically. Searching the whole page for 42 could pass even if the field itself showed the wrong person.
+
+What makes this worth writing about is that the two values have the same type and are both available to the app. A type check can tell me I have a phone number. Only the purchase context tells me whose number belongs on this receipt. That’s why I carry the recipient forward from the gift instead of reconstructing it from whichever account happens to be selected later.
